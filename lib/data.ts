@@ -11,5 +11,9 @@ export const profile = {
   email: "mujeebalani4@gmail.com",
   github: "https://github.com/Alani158",
   linkedin: "https://www.linkedin.com/in/alani-mujeeb-914552267",
+  phone: "+2348062081130",
+  whatsapp: "https://wa.me/2348062081130",
+  twitter: "https://twitter.com/beejum070",
 };
+
 

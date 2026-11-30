@@ -2,11 +2,13 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/lib/data";
-import { ArrowUpRight, GitHubIcon, LinkedInIcon } from "./Icons";
+import { ArrowUpRight, GitHubIcon, LinkedInIcon, TwitterIcon, WhatsAppIcon } from "./Icons";
 
 const items = [
   { label: "GitHub", href: profile.github, Icon: GitHubIcon },
   { label: "LinkedIn", href: profile.linkedin, Icon: LinkedInIcon },
+  { label: "WhatsApp", href: profile.whatsapp, Icon: WhatsAppIcon },
+  { label: "Twitter", href: profile.twitter, Icon: TwitterIcon },
 ];
 
 export default function SocialLinks({
@@ -84,3 +86,4 @@ export default function SocialLinks({
     </motion.div>
   );
 }
+

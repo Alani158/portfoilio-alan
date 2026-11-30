@@ -82,3 +82,20 @@ export function MoonIcon({ className = "h-4 w-4" }: { className?: string }) {
     </svg>
   );
 }
+
+export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20.3 11.7a8.3 8.3 0 0 1-12.2 7.4L3 20l.9-4.9a8.3 8.3 0 1 1 16.4-3.4Z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8.2 8.1c.2-.5.5-.5.8-.5h.4c.2 0 .3.1.4.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.7 1.3-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1.4-1.2-2.3-2.8-2.5-3.8-.2-.6 0-1.1.2-1.5Z" />
+    </svg>
+  );
+}
+
+export function TwitterIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M23 3.2a9.5 9.5 0 0 1-2.7.74 4.72 4.72 0 0 0 2.07-2.6 9.4 9.4 0 0 1-2.98 1.14A4.7 4.7 0 0 0 11.3 5.7c0 .37.04.73.12 1.08A13.35 13.35 0 0 1 1.73 2.04a4.7 4.7 0 0 0 1.46 6.28 4.66 4.66 0 0 1-2.13-.59v.06a4.7 4.7 0 0 0 3.77 4.6 4.7 4.7 0 0 1-2.12.08 4.7 4.7 0 0 0 4.39 3.26A9.43 9.43 0 0 1 .8 17.67a13.3 13.3 0 0 0 7.2 2.11c8.64 0 13.37-7.16 13.37-13.37l-.02-.61A9.55 9.55 0 0 0 23 3.2Z" />
+    </svg>
+  );
+}

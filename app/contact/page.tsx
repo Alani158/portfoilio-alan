@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
-import SocialLinks from "@/components/SocialLinks";
-import { ArrowUpRight, GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { ArrowUpRight, GitHubIcon, LinkedInIcon, TwitterIcon, WhatsAppIcon } from "@/components/Icons";
 import { profile } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -20,6 +19,18 @@ const socialCards = [
     href: profile.linkedin,
     desc: "Professional profile and work history.",
     Icon: LinkedInIcon,
+  },
+  {
+    label: "WhatsApp",
+    href: profile.whatsapp,
+    desc: `Chat with me directly at ${profile.phone}.`,
+    Icon: WhatsAppIcon,
+  },
+  {
+    label: "Twitter",
+    href: profile.twitter,
+    desc: "Updates, ideas and conversations.",
+    Icon: TwitterIcon,
   },
 ];
 
@@ -62,7 +73,6 @@ export default function ContactPage() {
             >
               {profile.email} <ArrowUpRight />
             </a>
-            <SocialLinks />
           </div>
         </Reveal>
 
@@ -95,5 +105,6 @@ export default function ContactPage() {
     </section>
   );
 }
+
 
 
