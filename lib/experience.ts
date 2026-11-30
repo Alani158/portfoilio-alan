@@ -10,9 +10,9 @@ export const experience: Experience[] = [
   {
     company: "International Institute of Tropical Agriculture (IITA)",
     role: "Data Analyst",
-    period: "June 2026 - Present",
+    period: "June 2026 - November 1, 2026",
     description:
-      "Working with data analysis and research-related tasks, using data analysis tools and techniques to process, explore, and communicate insights from datasets.",
+      "Worked on data analysis and research-related tasks, using data analysis tools and techniques to process, explore, and communicate insights from datasets.",
   },
   {
     company: "Freelance / Personal Projects",
@@ -29,3 +29,5 @@ export const experience: Experience[] = [
       "Worked on frontend development using React and related web technologies. Implemented responsive interfaces from UI designs and contributed to the development of web pages and user-facing features.",
   },
 ];
+
+
