@@ -37,11 +37,11 @@ export default function ProjectDetailPage({
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-ink"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-ink"
           >
             <ArrowLeft /> Back
           </Link>
-          <span className="hidden items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-medium text-muted sm:inline-flex">
+          <span className="hidden items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-muted sm:inline-flex">
             <span
               className={`h-2 w-2 rounded-full ${
                 profile.available ? "bg-emerald-500" : "bg-neutral-400"
@@ -59,7 +59,7 @@ export default function ProjectDetailPage({
                 {project.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-line bg-white px-4 py-1.5 text-xs font-medium text-muted"
+                    className="rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium text-muted"
                   >
                     {t}
                   </span>
@@ -96,7 +96,7 @@ export default function ProjectDetailPage({
           </div>
 
           <Reveal delay={0.1}>
-            <dl className="space-y-7 rounded-2xl border border-line bg-white p-7">
+            <dl className="space-y-7 rounded-2xl border border-line bg-surface p-7">
               <div>
                 <dt className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
                   Service
@@ -156,9 +156,9 @@ export default function ProjectDetailPage({
 
         {/* role */}
         <Reveal className="mt-14">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-8 text-ink md:p-10">
+          <div className="rounded-2xl border border-brand/30 bg-brand/10 p-8 text-ink md:p-10">
             <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="h-2.5 w-2.5 rounded-full bg-brand" />
               My Role
             </h2>
             <p className="mt-4 leading-relaxed text-ink/80">{project.role}</p>
@@ -175,7 +175,7 @@ export default function ProjectDetailPage({
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {project.features.map((f, i) => (
               <Reveal key={f} delay={i * 0.05}>
-                <div className="h-full rounded-2xl border border-line bg-white p-6">
+                <div className="h-full rounded-2xl border border-line bg-surface p-6">
                   <span className="text-xs font-bold text-muted">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -204,7 +204,7 @@ export default function ProjectDetailPage({
               >
                 {s.src ? (
                   <div
-                    className={`relative overflow-hidden rounded-xl border border-line bg-[#f4f4f4] ${i === 0 ? "aspect-[16/9]" : "aspect-[16/10]"}`}
+                    className={`relative overflow-hidden rounded-xl border border-line bg-panel ${i === 0 ? "aspect-[16/9]" : "aspect-[16/10]"}`}
                   >
                     <Image
                       src={s.src}
@@ -234,7 +234,7 @@ export default function ProjectDetailPage({
               Development Process
             </h2>
           </Reveal>
-          <ol className="mt-8 divide-y divide-line rounded-2xl border border-line bg-white">
+          <ol className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
             {project.process.map((step, i) => (
               <Reveal key={step} delay={i * 0.05}>
                 <li className="flex gap-6 p-6 md:p-7">
@@ -252,7 +252,7 @@ export default function ProjectDetailPage({
 
         {/* bottom links */}
         <Reveal className="mt-16">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-white p-8">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-surface p-8">
             <div>
               <h2 className="text-xl font-bold tracking-tight">
                 Like this project?

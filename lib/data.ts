@@ -8,7 +8,8 @@ export const profile = {
     "Full-Stack Developer building modern, responsive web applications from frontend to backend.",
   available: true,
   // TODO: replace with your real email address
-  email: "hello@example.com",
+  email: "mujeebalani4@gmail.com",
   github: "https://github.com/Alani158",
   linkedin: "https://www.linkedin.com/in/alani-mujeeb-914552267",
 };
+

@@ -1,52 +1,51 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "./Icons";
 import PortraitPlaceholder from "./PortraitPlaceholder";
 import SocialLinks from "./SocialLinks";
 import { profile } from "@/lib/data";
 
-const phrases = [
-  "I build thoughtful digital experiences.",
-  "I design and ship modern web products.",
-  "I turn ideas into clear, usable systems.",
-];
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+function AnimatedWord({
+  word,
+  className,
+}: {
+  word: string;
+  className: string;
+}) {
+  return (
+    <span className={`inline-block whitespace-nowrap ${className}`}>
+      {word.split("").map((char, index) => (
+        <motion.span
+          key={`${word}-${index}`}
+          aria-hidden="true"
+          className="inline-block"
+          variants={{
+            hidden: { opacity: 0, y: 16 },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.45, ease: EASE_OUT },
+            },
+          }}
+        >
+          {char}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
 
 export default function Hero() {
-  const [text, setText] = useState("");
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentPhrase = phrases[phraseIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          const nextText = currentPhrase.slice(0, text.length + 1);
-          setText(nextText);
-
-          if (nextText === currentPhrase) {
-            setTimeout(() => setIsDeleting(true), 1200);
-          }
-        } else {
-          const nextText = currentPhrase.slice(0, text.length - 1);
-          setText(nextText);
-
-          if (nextText === "") {
-            setIsDeleting(false);
-            setPhraseIndex((prev) => (prev + 1) % phrases.length);
-          }
-        }
-      },
-      isDeleting ? 45 : 90,
-    );
-
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, phraseIndex]);
+  const prefersReducedMotion = useReducedMotion();
+  const [firstName, ...restName] = profile.name.split(" ");
+  const secondName = restName.join(" ");
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-16 md:pb-24 md:pt-20">
+    <section className="relative overflow-hidden pb-10 pt-6 md:pb-14 md:pt-8">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 select-none whitespace-nowrap text-[18vw] font-black leading-none tracking-[-0.08em] text-brand/10"
@@ -55,33 +54,57 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-site px-5 md:px-8">
-        <div className="inline-flex items-center gap-3 rounded-full border border-line bg-paper/80 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.22em] text-muted backdrop-blur-sm">
-          <span className="h-2 w-2 rounded-full bg-brand" />
-          Available for select projects
-        </div>
+        {/* Name reveal: staggered character-by-character */}
+        {prefersReducedMotion ? (
+          <h1 className="text-center text-[clamp(2.4rem,9.2vw,6.75rem)] font-black uppercase leading-[0.9] tracking-[-0.06em]">
+            <span className="text-outline">{firstName}</span>{" "}
+            <span className="text-brand">{secondName}</span>
+          </h1>
+        ) : (
+          <motion.h1
+            aria-label={profile.name}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: 0.025 },
+              },
+            }}
+            className="text-center text-[clamp(2.4rem,9.2vw,6.75rem)] font-black uppercase leading-[0.9] tracking-[-0.06em]"
+          >
+            <AnimatedWord word={firstName} className="text-outline" />{" "}
+            <AnimatedWord word={secondName} className="text-brand" />
+          </motion.h1>
+        )}
 
-        <h1 className="mt-8 text-[15vw] font-black leading-[0.82] tracking-[-0.08em] text-ink md:text-[8rem]">
-          <span className="block text-ink">ALANI</span>
-          <span className="block text-brand">MUJEEB</span>
-          <span className="block text-ink">BABATUNDE</span>
-        </h1>
+        <div className="relative z-10 mt-6 grid items-center gap-8 md:mt-8 md:grid-cols-[1fr_minmax(240px,300px)_1fr] md:gap-6">
+          {/* Left: role, supporting introduction, CTAs */}
+          <div className="order-2 text-center md:order-1 md:text-left">
+            <motion.h2
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45, delay: 0.35, ease: EASE_OUT }}
+              className="text-xl font-bold tracking-tight text-ink md:text-2xl"
+            >
+              {profile.role}
+            </motion.h2>
 
-        <div className="mt-8 grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.28em] text-muted">
-              <span>{profile.role}</span>
-            </div>
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.44, ease: EASE_OUT }}
+              className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted md:mx-0 md:text-base"
+            >
+              {profile.tagline}
+            </motion.p>
 
-            <div className="mt-4 flex min-h-[3.5rem] items-center">
-              <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
-                <span className="inline-block min-w-[0.8ch] text-brand">
-                  {text}
-                </span>
-                <span className="ml-1 inline-block h-6 w-[2px] translate-y-1 bg-brand align-middle md:h-7" />
-              </p>
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.54, ease: EASE_OUT }}
+              className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start"
+            >
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-paper transition-transform hover:translate-y-[-1px]"
@@ -90,32 +113,60 @@ export default function Hero() {
               </Link>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
               >
                 View Work
               </Link>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="md:justify-self-end">
-            <div className="rounded-2xl border border-line bg-panel p-4 shadow-[0_18px_45px_-30px_rgba(17,17,17,0.3)]">
+          {/* Center: portrait entrance + subtle continuous float */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
+            className="order-1 mx-auto w-full max-w-[230px] sm:max-w-[260px] md:order-2 md:max-w-[300px]"
+          >
+            <div className="animate-hero-float">
+              <PortraitPlaceholder />
+            </div>
+          </motion.div>
+
+          {/* Right: availability, Focus card, staggered social links */}
+          <div className="order-3 flex flex-col items-center gap-4 md:items-end">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.42, ease: EASE_OUT }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-muted"
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  profile.available ? "bg-brand" : "bg-neutral-400"
+                }`}
+              />
+              {profile.available
+                ? "Available for select projects"
+                : "Currently booked"}
+            </motion.div>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.5, ease: EASE_OUT }}
+              className="w-full max-w-[19rem] rounded-2xl border border-line bg-panel p-4 text-center shadow-[0_18px_45px_-30px_rgba(17,17,17,0.3)] md:text-left"
+            >
               <p className="text-[10px] uppercase tracking-[0.28em] text-muted">
                 Focus
               </p>
-              <p className="mt-3 max-w-[18rem] text-base leading-relaxed text-ink">
+              <p className="mt-2 text-sm leading-relaxed text-ink">
                 Product thinking, polished interfaces, and practical systems
                 that help ideas become experiences people trust.
               </p>
-            </div>
+            </motion.div>
+
+            <SocialLinks direction="col" stagger delay={0.56} />
           </div>
-        </div>
-
-        <div className="mx-auto mt-16 max-w-[28rem]">
-          <PortraitPlaceholder />
-        </div>
-
-        <div className="mt-10 flex items-center justify-center md:hidden">
-          <SocialLinks />
         </div>
       </div>
     </section>

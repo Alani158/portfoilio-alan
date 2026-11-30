@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/lib/data";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/projects", label: "Work" },
@@ -52,6 +53,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
+          <ThemeToggle />
           <Link
             href="/contact"
             className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
@@ -60,11 +62,13 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-          aria-label="Toggle menu"
-        >
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen(!open)}
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5"
+            aria-label="Toggle menu"
+          >
           <span
             className={`h-0.5 w-6 bg-ink transition-transform ${
               open ? "translate-y-1 rotate-45" : ""
@@ -75,7 +79,8 @@ export default function Navbar() {
               open ? "-translate-y-1 -rotate-45" : ""
             }`}
           />
-        </button>
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

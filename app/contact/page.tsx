@@ -38,7 +38,7 @@ export default function ContactPage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-xs font-medium text-muted">
             <span
               className={`h-2 w-2 rounded-full ${
-                profile.available ? "bg-emerald-500" : "bg-neutral-400"
+                profile.available ? "bg-brand" : "bg-neutral-400"
               }`}
             />
             Available for New Project
@@ -58,7 +58,7 @@ export default function ContactPage() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
             >
               {profile.email} <ArrowUpRight />
             </a>
@@ -73,7 +73,7 @@ export default function ContactPage() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full items-start justify-between rounded-2xl border border-line bg-white p-7 transition-shadow hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.25)]"
+                className="group flex h-full items-start justify-between rounded-2xl border border-line bg-surface p-7 transition-shadow hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.25)]"
               >
                 <div>
                   <div className="flex items-center gap-3">
@@ -95,3 +95,5 @@ export default function ContactPage() {
     </section>
   );
 }
+
+

@@ -29,7 +29,7 @@ export const projects: Project[] = [
     category: "E-commerce Website",
     type: "Full-Stack",
     year: "2025",
-    timeline: "6 Weeks",
+    timeline: "3 Weeks",
     tags: ["Full-Stack", "E-commerce", "Real Project"],
     tech: ["Next.js", "Tailwind CSS", "Appwrite"],
     description:
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     category: "Web Application",
     type: "Full-Stack",
     year: "2024",
-    timeline: "4 Weeks",
+    timeline: "1 Week",
     tags: ["Full-Stack", "Web App", "Real Project"],
     tech: ["Next.js", "Prisma", "MySQL"],
     description:

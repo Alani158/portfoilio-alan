@@ -3,14 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --background: #f7f5f2;
-  --foreground: #111111;
-  --muted: #5b5e66;
-  --line: #d8d0c5;
-  --panel: #f1eee8;
-  --brand: #2d6a5f;
-  --brand-soft: #eae3d8;
-  --accent: #c9a66b;
+  --color-paper: 247 245 242;
+  --color-ink: 17 17 17;
+  --color-muted: 91 94 102;
+  --color-line: 216 208 197;
+  --color-panel: 241 238 232;
+  --color-surface: 255 255 255;
+  --color-brand: 45 106 95;
+  --color-accent: 201 166 107;
+}
+
+:root.dark {
+  --color-paper: 20 22 21;
+  --color-ink: 242 239 234;
+  --color-muted: 161 165 170;
+  --color-line: 46 50 48;
+  --color-panel: 28 31 30;
+  --color-surface: 34 38 36;
+  --color-brand: 74 158 142;
+  --color-accent: 201 166 107;
 }
 
 html {
@@ -18,9 +29,10 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: rgb(var(--color-paper));
+  color: rgb(var(--color-ink));
   font-family: var(--font-inter), system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1,
@@ -34,13 +46,13 @@ h6 {
 }
 
 ::selection {
-  background: var(--brand);
-  color: #f7f5f2;
+  background: rgb(var(--color-brand));
+  color: rgb(var(--color-paper));
 }
 
 @layer utilities {
   .text-outline {
-    -webkit-text-stroke: 1.5px #111111;
+    -webkit-text-stroke: 1.5px rgb(var(--color-ink));
     color: transparent;
   }
   .text-outline-light {
@@ -48,7 +60,53 @@ h6 {
     color: transparent;
   }
   .text-outline-faint {
-    -webkit-text-stroke: 1px rgba(17, 17, 17, 0.16);
+    -webkit-text-stroke: 1px rgb(var(--color-ink) / 0.16);
     color: transparent;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float 5.5s ease-in-out 0.75s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .animate-hero-float {
+    animation: none;
+  }
+}
+
+/* Keep the homepage intro out of repeat visits before hydration. */
+html.intro-seen #home-intro {
+  display: none;
+}
+
+/* CSS failsafe also dismisses the curtain if client animation code stalls. */
+#home-intro {
+  animation: intro-failsafe 2.5s step-end forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home-intro {
+    animation-duration: 1s;
   }
 }

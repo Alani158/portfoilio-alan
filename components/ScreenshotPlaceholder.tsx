@@ -10,12 +10,12 @@ export default function ScreenshotPlaceholder({
 }) {
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-line bg-[#ededed] ${ratio} ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-line bg-panel ${ratio} ${className}`}
     >
-      <div className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-line bg-[#e2e2e2] px-3">
-        <span className="h-2 w-2 rounded-full bg-[#c9c9c9]" />
-        <span className="h-2 w-2 rounded-full bg-[#c9c9c9]" />
-        <span className="h-2 w-2 rounded-full bg-[#c9c9c9]" />
+      <div className="absolute inset-x-0 top-0 flex h-8 items-center gap-1.5 border-b border-line bg-surface px-3">
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="h-2 w-2 rounded-full bg-line" />
       </div>
       <div className="px-6 text-center">
         <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Screenshot</p>

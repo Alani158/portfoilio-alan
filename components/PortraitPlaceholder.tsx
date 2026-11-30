@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 
-export default function PortraitPlaceholder() {
+export default function PortraitPlaceholder({
+  src = "/portrait.jpg",
+}: {
+  src?: string;
+}) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-[#dfe7d4] via-[#a7b6a0] to-[#405f4b] p-3 shadow-[0_25px_60px_-45px_rgba(17,17,17,0.55)]">
+    <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-[#dfe7d4] via-[#a7b6a0] to-[#405f4b] p-3 shadow-[0_25px_60px_-45px_rgba(17,17,17,0.55)] dark:from-[#26322b] dark:via-[#1e2923] dark:to-[#161e1a]">
       {!imageFailed && (
         <img
-          src="/portrait.jpg"
+          src={src}
           alt="Alani Mujeeb Babatunde portrait"
-          className="h-full w-full rounded-[1.5rem] object-cover object-center"
+          className="h-full w-full rounded-[1.5rem] object-cover object-top transition-[filter] duration-300 dark:brightness-[0.95] dark:contrast-[1.03]"
           onError={() => setImageFailed(true)}
         />
       )}

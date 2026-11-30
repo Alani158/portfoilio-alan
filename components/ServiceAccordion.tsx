@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
 import { ArrowUpRight } from "./Icons";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const services = [
   {
@@ -46,10 +48,11 @@ const services = [
 
 export default function ServiceAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(1);
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section className="px-3 pb-20 md:px-6 md:pb-28">
-      <div className="mx-auto max-w-site rounded-[2rem] border border-line bg-white px-6 py-14 shadow-[0_25px_70px_-48px_rgba(17,17,17,0.35)] md:px-12 md:py-20">
+      <div className="mx-auto max-w-site rounded-[2rem] border border-line bg-surface px-6 py-14 shadow-[0_25px_70px_-48px_rgba(17,17,17,0.35)] md:px-12 md:py-20">
         <Reveal>
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted">
             /Services
@@ -67,11 +70,11 @@ export default function ServiceAccordion() {
                 <div className="border-b border-line last:border-0">
                   <button
                     onClick={() => setOpenIndex(open ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 py-6 text-left md:py-8"
+                    className="group flex w-full items-center justify-between gap-4 py-6 text-left md:py-8"
                   >
                     <span
                       className={`text-xl font-semibold tracking-tight transition-colors md:text-3xl ${
-                        open ? "text-ink" : "text-muted hover:text-ink"
+                        open ? "text-ink" : "text-muted group-hover:text-ink"
                       }`}
                     >
                       {s.title}
@@ -80,7 +83,7 @@ export default function ServiceAccordion() {
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                         open
                           ? "rotate-90 border-brand bg-brand text-paper"
-                          : "border-line text-ink"
+                          : "border-line text-ink group-hover:border-brand/50 group-hover:text-brand"
                       }`}
                     >
                       <ArrowUpRight />
@@ -90,10 +93,10 @@ export default function ServiceAccordion() {
                   <AnimatePresence initial={false}>
                     {open && (
                       <motion.div
-                        initial={{ height: 0, opacity: 0 }}
+                        initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: "easeInOut" }}
+                        exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: EASE_OUT }}
                         className="overflow-hidden"
                       >
                         <div className="mb-8 grid gap-8 rounded-[1.5rem] border border-line bg-panel p-6 md:grid-cols-[1fr_220px] md:p-8">
@@ -102,26 +105,52 @@ export default function ServiceAccordion() {
                               {s.desc}
                             </p>
                             <ul className="mt-6 space-y-2.5">
-                              {s.points.map((pt) => (
-                                <li
+                              {s.points.map((pt, ptIndex) => (
+                                <motion.li
                                   key={pt}
+                                  initial={
+                                    prefersReducedMotion
+                                      ? false
+                                      : { opacity: 0, x: -8 }
+                                  }
+                                  animate={{ opacity: 1, x: 0 }}
+                                  transition={{
+                                    duration: 0.3,
+                                    delay: 0.08 + ptIndex * 0.05,
+                                    ease: EASE_OUT,
+                                  }}
                                   className="flex items-center gap-3 text-sm text-ink/80"
                                 >
                                   <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                                   {pt}
-                                </li>
+                                </motion.li>
                               ))}
                             </ul>
                           </div>
-                          <div className="rounded-[1.25rem] border border-line bg-gradient-to-br from-[#f8f4ee] to-[#efe7df] p-4">
+                          <div className="rounded-[1.25rem] border border-line bg-gradient-to-br from-panel to-paper p-4">
                             <div className="flex h-full min-h-[170px] flex-col justify-between rounded-[1rem] border border-line bg-paper p-4">
                               <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
                                 Approach
                               </span>
                               <div className="space-y-3">
-                                <div className="h-2.5 w-full rounded-full bg-line" />
-                                <div className="h-2.5 w-4/5 rounded-full bg-brand/30" />
-                                <div className="h-2.5 w-3/5 rounded-full bg-accent/70" />
+                                <motion.div
+                                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
+                                  animate={{ scaleX: 1 }}
+                                  transition={{ duration: 0.45, delay: 0.12, ease: EASE_OUT }}
+                                  className="h-2.5 w-full origin-left rounded-full bg-line"
+                                />
+                                <motion.div
+                                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
+                                  animate={{ scaleX: 1 }}
+                                  transition={{ duration: 0.45, delay: 0.18, ease: EASE_OUT }}
+                                  className="h-2.5 w-4/5 origin-left rounded-full bg-brand/30"
+                                />
+                                <motion.div
+                                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
+                                  animate={{ scaleX: 1 }}
+                                  transition={{ duration: 0.45, delay: 0.24, ease: EASE_OUT }}
+                                  className="h-2.5 w-3/5 origin-left rounded-full bg-accent/70"
+                                />
                               </div>
                               <span className="text-xs text-muted">
                                 Clean systems. Thoughtful execution.

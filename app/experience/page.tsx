@@ -30,9 +30,15 @@ export default function ExperiencePage() {
             <Reveal key={e.company} delay={i * 0.07}>
               <div className="grid gap-4 py-8 md:grid-cols-[1fr_auto] md:gap-10">
                 <div>
-                  <h2 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">
-                    {e.company}
-                  </h2>
+                  <div className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"
+                    />
+                    <h2 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">
+                      {e.company}
+                    </h2>
+                  </div>
                   <p className="mt-1.5 text-sm font-medium text-brand">
                     {e.role}
                   </p>
@@ -40,7 +46,7 @@ export default function ExperiencePage() {
                     {e.description}
                   </p>
                 </div>
-                <p className="shrink-0 text-sm text-muted md:text-right">
+                <p className="inline-flex w-fit shrink-0 items-center rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-xs font-medium text-brand md:justify-self-end">
                   {e.period}
                 </p>
               </div>
@@ -51,7 +57,7 @@ export default function ExperiencePage() {
         <Reveal delay={0.2}>
           <Link
             href="/projects"
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
           >
             See the Work <ArrowUpRight />
           </Link>

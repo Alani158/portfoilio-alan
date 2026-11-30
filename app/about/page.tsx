@@ -69,7 +69,7 @@ export default function AboutPage() {
               <Reveal delay={0.15}>
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
                 >
                   See My Work <ArrowUpRight />
                 </Link>
@@ -94,12 +94,12 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {skills.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>
-              <div className="h-full rounded-2xl border border-line bg-white p-7">
+              <div className="h-full rounded-2xl border border-line bg-surface p-7">
                 <h3 className="text-lg font-semibold tracking-tight">{s.title}</h3>
                 <ul className="mt-5 space-y-2.5">
                   {s.items.map((item) => (
                     <li key={item} className="flex items-center gap-3 text-sm text-muted">
-                      <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                       {item}
                     </li>
                   ))}
@@ -114,3 +114,4 @@ export default function AboutPage() {
     </>
   );
 }
+

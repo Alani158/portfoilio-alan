@@ -6,7 +6,7 @@ import { ArrowUpRight } from "./Icons";
 export default function ExperienceSection() {
   return (
     <section className="px-3 pb-20 md:px-6 md:pb-28">
-      <div className="mx-auto max-w-site rounded-[2rem] border border-line bg-[#f8f4ef] px-6 py-14 shadow-[0_25px_60px_-48px_rgba(17,17,17,0.35)] md:px-12 md:py-20">
+      <div className="mx-auto max-w-site rounded-[2rem] border border-line bg-panel px-6 py-14 shadow-[0_25px_60px_-48px_rgba(17,17,17,0.35)] md:px-12 md:py-20">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -24,9 +24,9 @@ export default function ExperienceSection() {
         <div className="mt-12 divide-y divide-line">
           {experience.map((e, i) => (
             <Reveal key={e.company} delay={i * 0.06}>
-              <div className="grid gap-2 py-6 md:grid-cols-[1fr_auto] md:items-start md:py-7">
+              <div className="group grid gap-2 py-6 transition-all duration-200 hover:pl-2 md:grid-cols-[1fr_auto] md:items-start md:py-7">
                 <div>
-                  <h3 className="text-lg font-semibold tracking-tight text-ink md:text-xl">
+                  <h3 className="text-lg font-semibold tracking-tight text-ink transition-colors duration-200 group-hover:text-brand md:text-xl">
                     {e.company}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-brand">
@@ -42,9 +42,10 @@ export default function ExperienceSection() {
         <Reveal delay={0.15}>
           <Link
             href="/experience"
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
           >
-            Full Experience <ArrowUpRight />
+            <span>Full Experience</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
       </div>
