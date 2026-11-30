@@ -7,7 +7,7 @@ export type Project = {
   category: string;
   type: "Full-Stack" | "Frontend";
   year: string;
-  timeline: string;
+  timeline?: string;
   tags: string[];
   tech: string[];
   description: string;
@@ -16,12 +16,66 @@ export type Project = {
   role: string;
   features: string[];
   process: string[];
-  liveUrl: string;
+  liveUrl?: string;
   githubUrl: string;
   screenshots: { label: string; src?: string }[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "mj-health-clinic",
+    title: "Clinic Appointment Booking Platform",
+    short: "MJ Health Clinic",
+    category: "Healthcare Booking Platform",
+    type: "Full-Stack",
+    year: "2026",
+    tags: ["Full-Stack", "Appointment Booking", "Healthcare"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "GSAP", "Lucide"],
+    description:
+      "A responsive clinic booking experience for browsing provider availability, reserving appointments, and managing existing bookings.",
+    overview:
+      "An end-to-end appointment booking platform for MJ Health Clinic. Patients can compare provider availability, reserve a visit, and later retrieve or cancel a booking, with appointment data managed through Supabase.",
+    problem:
+      "Patients need a straightforward way to find an available appointment, choose a provider, confirm a visit, and manage that booking later from any device.",
+    role:
+      "Built the booking interface and integrated it with Supabase. Implemented validated server actions for booking, lookup, and cancellation, along with API routes for trusted external clients.",
+    features: [
+      "Five-day appointment schedule with available and booked states",
+      "Provider filters and date navigation",
+      "Appointment reservation with a booking reference",
+      "Booking lookup and cancellation using the reference and matching email",
+      "Validated server actions that keep patient details out of public responses",
+      "Booking API with idempotency support",
+      "Responsive booking form and confirmation dialog",
+    ],
+    process: [
+      "Designed the scheduling flow around provider, date, and slot availability",
+      "Connected the appointment list to Supabase slot and booking data",
+      "Built server actions for appointment booking, lookup, and cancellation",
+      "Added API routes for slot and booking operations, including safe retries",
+      "Refined the responsive layout and booking interactions with GSAP",
+    ],
+    liveUrl: "https://clinic-booking-api-gtos.vercel.app/",
+    githubUrl: "https://github.com/Alani158/clinic-booking-api",
+    screenshots: [
+      {
+        label: "Clinic appointment schedule",
+        src: "/screenshots/mj-health-clinic/appointments-desktop.png",
+      },
+      {
+        label: "Available appointments and booking lookup",
+        src: "/screenshots/mj-health-clinic/booking-and-lookup.png",
+      },
+      {
+        label: "Mobile appointment schedule",
+        src: "/screenshots/mj-health-clinic/appointments-mobile.png",
+      },
+      {
+        label: "Reserve appointment dialog",
+        src: "/screenshots/mj-health-clinic/reserve-visit-dialog.png",
+      },
+    ],
+  },
   {
     slug: "crochet-ecommerce",
     title: "Crochet E-commerce Website",
@@ -182,3 +236,5 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+

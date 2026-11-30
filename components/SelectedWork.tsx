@@ -32,10 +32,8 @@ export default function SelectedWork() {
 
         <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
           {projects.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.09} className={i === 2 ? "md:col-span-2" : ""}>
-              <div className={i === 2 ? "mx-auto w-full max-w-xl" : ""}>
-                <ProjectCard project={p} />
-              </div>
+            <Reveal key={p.slug} delay={i * 0.09}>
+              <ProjectCard project={p} />
             </Reveal>
           ))}
         </div>
@@ -53,4 +51,5 @@ export default function SelectedWork() {
     </section>
   );
 }
+
 

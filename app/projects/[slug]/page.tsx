@@ -44,7 +44,7 @@ export default function ProjectDetailPage({
           <span className="hidden items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-muted sm:inline-flex">
             <span
               className={`h-2 w-2 rounded-full ${
-                profile.available ? "bg-emerald-500" : "bg-neutral-400"
+                profile.available ? "bg-brand" : "bg-neutral-400"
               }`}
             />
             Available for New Project
@@ -59,7 +59,7 @@ export default function ProjectDetailPage({
                 {project.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium text-muted"
+                    className="rounded-full border border-brand/20 bg-brand/10 px-4 py-1.5 text-xs font-medium text-brand"
                   >
                     {t}
                   </span>
@@ -67,7 +67,7 @@ export default function ProjectDetailPage({
               </div>
               <h1 className="mt-6 text-4xl font-extrabold tracking-tight md:text-6xl">
                 {project.short}{" "}
-                <span className="align-middle text-2xl font-medium text-muted md:text-3xl">
+                <span className="align-middle text-2xl font-medium text-brand md:text-3xl">
                   /Real Project
                 </span>
               </h1>
@@ -75,23 +75,27 @@ export default function ProjectDetailPage({
                 {project.description}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
-                >
-                  Live Preview <ArrowUpRight />
-                </a>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
-                >
-                  <GitHubIcon className="h-4 w-4" /> GitHub Repo
-                </a>
-              </div>
+  {project.liveUrl && (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
+    >
+      Live Preview <ArrowUpRight />
+    </a>
+  )}
+  {project.githubUrl && (
+    <a
+      href={project.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+    >
+      <GitHubIcon className="h-4 w-4" /> GitHub Repo
+    </a>
+  )}
+</div>
             </Reveal>
           </div>
 
@@ -105,12 +109,14 @@ export default function ProjectDetailPage({
                   {project.type} Development
                 </dd>
               </div>
-              <div>
-                <dt className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
-                  Timeline
-                </dt>
-                <dd className="mt-1.5 font-medium">{project.timeline}</dd>
-              </div>
+              {project.timeline && (
+  <div>
+    <dt className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
+      Timeline
+    </dt>
+    <dd className="mt-1.5 font-medium">{project.timeline}</dd>
+  </div>
+)}
               <div>
                 <dt className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
                   Year
@@ -266,7 +272,7 @@ export default function ProjectDetailPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-paper transition-transform hover:scale-[1.04]"
               >
                 Live Preview <ArrowUpRight />
               </a>
@@ -285,3 +291,5 @@ export default function ProjectDetailPage({
     </>
   );
 }
+
+
